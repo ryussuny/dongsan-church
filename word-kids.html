@@ -609,7 +609,7 @@ function renderToday(){
     '<div class="hx"><div class="dt">'+viewDate.slice(5).replace('-','.')+' '+(WordData.weekday(viewDate)==='주일'?'주일':WordData.weekday(viewDate)+'요일')+
     (d.feast?' · '+wEsc(d.feast):'')+(sr?' · '+sr.day+'일째':'')+'</div>'+
     '<div class="ttl">'+wEsc(d.title)+'</div><div class="ps">'+wEsc(d.passage)+'</div></div>'+
-    (sr?'<div class="bot"><a class="bookln" href="word-book.html?v=kids#'+viewDate+'">📖 어린이 묵상집으로 보기</a></div>':'');
+    (sr&&sr.book?'<div class="bot"><a class="bookln" href="word-book.html?v=kids#'+viewDate+'">📖 어린이 묵상집으로 보기</a></div>':'');
   var kp=document.getElementById('kidPrayer');
   if(kp){kp.parentNode.style.display=d.kidPrayer?'':'none';kp.textContent=d.kidPrayer||''}
   document.getElementById('story').textContent=k.summary;
@@ -722,7 +722,7 @@ function renderMemo(){
   if(!memo){card.hidden=true;return}
   var hid=memo.words.filter(function(w){return w.hide}).length;
   document.getElementById('memoStep').textContent=memo.step===0
-    ? '월요일은 전부 보여요. 소리 내어 세 번 읽어 보아요!'
+    ? (WordData.weekday(viewDate)==='월'?'월요일은':'오늘은')+' 전부 보여요. 소리 내어 세 번 읽어 보아요!'
     : (hid===memo.words.length?'주일! 이제 모두 숨었어요. 외워서 말해 볼까요?':'오늘은 낱말 '+hid+'개가 숨었어요. 칸을 누르면 잠깐 보여요.');
   document.getElementById('memoText').innerHTML=memo.words.map(function(w){
     return w.hide?'<button class="mw" onclick="peek(this)">'+wEsc(w.w)+'</button>':wEsc(w.w);

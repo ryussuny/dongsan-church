@@ -229,11 +229,27 @@ var WordExtra=(function(){
     '2026-12-07':['로마서 5:1',''],
     '2026-12-14':['마태복음 5:16',''],
     '2026-12-21':['요한복음 3:16',''],
-    '2026-12-28':['빌립보서 3:14','']
+    '2026-12-28':['빌립보서 3:14',''],
+    /* 주제 시리즈 「예수님의 길, 우리의 길」 — 그 주 mv. 첫 주는 월요일(12/28)이 앞 시리즈라 시작일(12/29)로 적는다 */
+    '2026-12-29':['마가복음 1:17','나를 따라오라 내가 너희로 사람을 낚는 어부가 되게 하리라'],
+    '2027-01-04':['마가복음 2:17','나는 의인을 부르러 온 것이 아니요 죄인을 부르러 왔노라'],
+    '2027-01-11':['마가복음 3:14',''],
+    '2027-01-18':['마가복음 5:36','두려워하지 말고 믿기만 하라'],
+    '2027-01-25':['마가복음 6:50','안심하라 내니 두려워하지 말라'],
+    '2027-02-01':['마가복음 8:21',''],
+    '2027-02-08':['마가복음 8:29','주는 그리스도시니이다'],
+    '2027-02-15':['마가복음 9:35','누구든지 첫째가 되고자 하면 뭇 사람의 끝이 되며 뭇 사람을 섬기는 자가 되어야 하리라'],
+    '2027-02-22':['마가복음 10:45',''],
+    '2027-03-01':['마가복음 11:9',''],
+    '2027-03-08':['마가복음 12:30','네 마음을 다하고 목숨을 다하고 뜻을 다하고 힘을 다하여 주 너의 하나님을 사랑하라'],
+    '2027-03-15':['마가복음 13:37',''],
+    '2027-03-22':['마가복음 16:6','그가 살아나셨고 여기 계시지 아니하니라'],
+    '2027-03-29':['마가복음 16:15','']
   };
   function memory(ds,custom){
     if(!WordBible.ready)return null;
-    var mon=monday(ds),best=null,fx=MEMORY[mon];
+    var mon=monday(ds),best=null;
+    var key=(mon==='2026-12-28'&&ds>mon)?'2026-12-29':mon,fx=MEMORY[key];   /* 한 주에 두 시리즈 */
     if(fx){
       var full=WordBible.one(fx[0],true);
       if(full&&(!fx[1]||full.indexOf(fx[1])>=0))best={ref:fx[0],text:fx[1]||full};
@@ -249,8 +265,8 @@ var WordExtra=(function(){
     }
     best=best||cand;
     if(!best)return null;
-    best.week=mon;
-    best.step=WordData.dayIndex(ds)-WordData.dayIndex(mon);             /* 0(월) ~ 6(주일) */
+    best.week=key;
+    best.step=WordData.weekday(ds)==='주일'?6:WordData.dayIndex(ds)-WordData.dayIndex(key);   /* 0(첫날) ~ 6(주일). 한 주가 중간에 시작해도 새 구절은 첫날 전부 보인다 */
     var words=best.text.split(/\s+/).filter(Boolean);
     var ratio=[0,.2,.35,.5,.65,.8,1][best.step]||0;
     var hideN=Math.round(words.length*ratio);

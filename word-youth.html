@@ -235,7 +235,7 @@ function render(){
   document.getElementById('note').value=load(KN)[viewDate]||'';
   document.getElementById('bibleSum').textContent='오늘 본문 · '+d.passage+' · 개역개정';
   document.getElementById('bookLink').href='word-book.html?v=adult#'+viewDate;
-  document.getElementById('bookWrap').style.display=WordData.series(viewDate)?'':'none';
+  document.getElementById('bookWrap').style.display=(WordData.series(viewDate)||{}).book?'':'none';
   WordBible.load().then(function(){
     drawHero(d);
     var vs=WordBible.verses(d.passage,true);

@@ -709,7 +709,7 @@ function renderToday(){
     '<h2 class="ttl">'+wEsc(d.title||d.passage)+'</h2>'+
     '<div class="pl"><b>'+wEsc(d.passage)+'</b><span>개역개정 · '+srcTxt+'</span></div>'+
     ((d.theme||d.feast)?'<div class="chips">'+(d.feast?'<span class="fe">'+wEsc(d.feast)+'</span>':'')+(d.theme?'<span class="th">'+wEsc(d.theme)+'</span>':'')+'</div>':'')+
-    (sr?'<div class="sr">'+sr.day+' / '+sr.total+'일 · <a href="word-book.html?v=adult#'+viewDate+'">묵상집으로 보기</a></div>':'');
+    (sr?'<div class="sr">'+sr.day+' / '+sr.total+'일'+(sr.book?' · <a href="word-book.html?v=adult#'+viewDate+'">묵상집으로 보기</a>':'')+'</div>':'');
   document.getElementById('questions').innerHTML=d.adult.questions.map(function(q,i){
     return '<div class="q"><b>'+(i+1)+'</b><div>'+wEsc(q)+'</div></div>'}).join('');
   document.getElementById('prayer').textContent=d.adult.prayer;
