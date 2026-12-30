@@ -1,5 +1,6 @@
 /* ===========================================================
    🎨 꾸미기 — 처음 화면과 말씀 화면의 머리 그림
+   그림은 장식(꾸미기)일 뿐 그날 본문의 장면이 아닙니다. 그래서 처음에는 꺼 두고, 보는 사람이 고를 때만 보입니다.
    그림을 바꿀 때는 아래 LOOK_PICTURES 와 assets/look/ 만 고치면 됩니다.
    「날마다 바뀜」은 날짜마다 차례로 돌아갑니다(같은 날은 같은 그림). week 는 그림을 만든 주의 기록입니다.
    그림이 하나도 없는 화면(지금은 어른용)에는 🎨 단추를 달지 않습니다.
@@ -22,13 +23,13 @@ var LOOK_PICTURES = {
 };
 
 /* ---------- 아래는 화면 코드 ----------
-   처음에는 「날마다 바뀜」 + 「머리 그림」. 「예전 모습」을 고르면 🎨 단추 말고는 예전 화면 그대로입니다.
-   선택은 이 휴대폰(localStorage dongsan_look_kids/_youth/_adult, 보는 방식 dongsan_look_mode_…)에만 남습니다.
-   처음 화면(word.html)은 어른 선택(dongsan_look_adult)을 함께 씁니다. */
+   처음에는 「예전 모습」(그림 없음). 🎨에서 꾸미기 그림을 고른 때만 그림이 붙습니다.
+   선택은 이 휴대폰(localStorage dongsan_look2_kids/_youth/_adult, 보는 방식 dongsan_look_mode_…)에만 남습니다.
+   처음 화면(word.html)은 어른 선택(dongsan_look2_adult)을 함께 씁니다. */
 (function () {
   var page = location.pathname.split('/').pop();
   var VER = page === 'word-kids.html' ? 'kids' : page === 'word-youth.html' ? 'youth' : 'adult';
-  var KEY = 'dongsan_look_' + VER;
+  var KEY = 'dongsan_look2_' + VER;                      /* 2: 장면 이름으로 보이던 때의 선택은 읽지 않는다 */
   var HEAD = page === 'word-kids.html' || page === 'word-youth.html' || page === 'word-adult.html' ? '#hero' : 'header.mast';
   var list = (LOOK_PICTURES && LOOK_PICTURES[VER]) || [];
 
@@ -38,8 +39,8 @@ var LOOK_PICTURES = {
   function choice() {
     if (!list.length) return 'old';
     var v = memory !== null ? memory : stored(KEY);
-    if (v === 'old' || list.some(function (p) { return p.id === v; })) return v;
-    return 'daily';
+    if (v === 'daily' || list.some(function (p) { return p.id === v; })) return v;
+    return 'old';                                        /* 고르지 않았으면 그림 없음 */
   }
   function mode() { return (modeMemory !== null ? modeMemory : stored(MKEY)) === 'B' ? 'B' : 'A'; }
   function choose(v) {
@@ -66,12 +67,12 @@ var LOOK_PICTURES = {
     img.className = cls;
     img.setAttribute('loading', 'lazy');
     img.width = 780; img.height = 520;
-    img.alt = p.alt;
+    img.alt = '';                                        /* 장식 그림: 읽어 주는 말 없음 */
     img.src = p.src;
     return img;
   }
   function show(img, p) {
-    if (img.getAttribute('src') !== p.src) { img.setAttribute('src', p.src); img.alt = p.alt; }
+    if (img.getAttribute('src') !== p.src) { img.setAttribute('src', p.src); }
   }
   /* 전체 그림: 바탕에 바로 놓여 있던 덩어리에는 카드를 깔아 준다(글이 그림 위에 바로 놓이지 않게) */
   function cards() {
@@ -203,6 +204,7 @@ var LOOK_PICTURES = {
     '[data-theme="dark"] #lookSheet .box{background:#1c1f26;color:#ece6da}' +
     '#lookSheet .top{display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;font-size:17px;font-weight:700}' +
     '#lookSheet .x{min-width:44px;min-height:44px;border:none;background:none;color:inherit;font:inherit;cursor:pointer}' +
+    '#lookSheet .note{margin:8px 0 0;font-size:12.5px;line-height:1.5}' +
     '#lookSheet .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}' +
     '#lookSheet .opt{display:flex;flex-direction:column;gap:5px;padding:4px;border:2px solid transparent;border-radius:12px;background:none;color:inherit;font:inherit;font-size:12.5px;line-height:1.4;cursor:pointer;text-align:center}' +
     '#lookSheet .opt[aria-pressed="true"]{border-color:#c99a3f}' +
@@ -231,10 +233,11 @@ var LOOK_PICTURES = {
     var s = document.createElement('div'); s.id = 'lookSheet';
     s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-label', '꾸미기');
     s.innerHTML = '<div class="box"><div class="top"><span>🎨 꾸미기</span><button type="button" class="x">닫기</button></div>' +
-      '<div class="mode" role="group" aria-label="보는 방식"><button type="button" data-mode="A">머리 그림</button><button type="button" data-mode="B">전체 그림</button></div><div class="grid"></div></div>';
+      '<div class="mode" role="group" aria-label="보는 방식"><button type="button" data-mode="A">머리 그림</button><button type="button" data-mode="B">전체 그림</button></div>' +
+      '<p class="note">꾸미기 그림은 장식입니다. 그날 말씀의 장면이 아닙니다.</p><div class="grid"></div></div>';
     var g = s.querySelector('.grid');
-    g.appendChild(opt('daily', '날마다 바뀜', null, '🔄'));
-    list.forEach(function (p) { g.appendChild(opt(p.id, p.alt, p)); });
+    g.appendChild(opt('daily', '꾸미기 그림 날마다 바꾸기', null, '🔄'));
+    list.forEach(function (p, i) { g.appendChild(opt(p.id, '꾸미기 그림 ' + (i + 1), p)); });
     g.appendChild(opt('old', '예전 모습', null, '✝'));
     var modes = s.querySelectorAll('[data-mode]');
     function paint() { [].forEach.call(modes, function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-mode') === mode() ? 'true' : 'false'); }); }
