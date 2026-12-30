@@ -189,7 +189,10 @@ html{touch-action:manipulation}
 .stamp{position:fixed;inset:0;background:rgba(255,255,255,.9);display:none;align-items:center;justify-content:center;
   z-index:200;flex-direction:column;text-align:center;padding:24px}
 .stamp.on{display:flex}
+[data-theme="dark"] .stamp{background:rgba(16,24,32,.95)}
 .stamp .big-emo{font-size:96px;animation:pop .5s ease}
+.stamp .big-emo img{display:block;width:min(78vw,340px);height:auto;aspect-ratio:1;border-radius:20px}
+.pc img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:12px}
 .stamp .msg{font-size:24px;font-weight:700;margin-top:12px;color:var(--sky)}
 .stamp .sub{font-size:16px;color:var(--tx2);margin-top:6px}
 
@@ -850,9 +853,10 @@ function renderTease(){
   t.textContent='🃏 오늘 도장을 찍으면 「'+fresh.map(function(k){return k.n}).join('」 「')+'」 카드를 받아요!';
   t.hidden=false;
 }
+function cardPic(k){return 'assets/cards/'+k.id+'.webp'}
 function showCard(id){
   var k=WordExtra.cards.filter(function(x){return x.id===id})[0];
-  if(k)celebrate(k.e,k.n,k.t);
+  if(k)celebrate(k.e,k.n,k.t,cardPic(k),true);
 }
 
 function doMission(){
@@ -889,7 +893,7 @@ function doStamp(){
       var after=WordExtra.collected(myDates(),WordStore.custom());
       var fresh=WordExtra.cards.filter(function(k){return after[k.id]&&!before[k.id]});
       fresh.forEach(function(k,i){
-        setTimeout(function(){celebrate(k.e,'새 인물 카드 · '+k.n,k.t)},2000*(i+1));
+        setTimeout(function(){celebrate(k.e,'새 인물 카드 · '+k.n,k.t,cardPic(k))},2000*(i+1));
       });
       renderProgress();renderTease();loadFeed();renderTogether();
     },function(){stamping=false});
@@ -922,12 +926,17 @@ function renderProgress(){
   document.getElementById('parentState').textContent=s.parent?'👨‍👩‍👧 '+s.parent+' 님이 확인하셨어요':'';
 }
 
-function celebrate(emo,msg,sub){
-  document.getElementById('stampEmo').textContent=emo;
+var stampTimer;
+/* pic = 인물 카드 그림(못 받으면 이모지 그대로), stay = 눌러서 닫을 때까지 둔다 */
+function celebrate(emo,msg,sub,pic,stay){
+  var box=document.getElementById('stampEmo');
+  box.textContent=emo;
+  if(pic){var img=new Image();img.alt=msg;img.onerror=function(){box.textContent=emo};img.src=pic;box.textContent='';box.appendChild(img)}
   document.getElementById('stampMsg').textContent=msg;
   document.getElementById('stampSub').textContent=sub||'';
   var ov=document.getElementById('stampOv');ov.classList.add('on');
-  setTimeout(function(){ov.classList.remove('on')},1800);
+  clearTimeout(stampTimer);
+  if(!stay)stampTimer=setTimeout(function(){ov.classList.remove('on')},1800);
 }
 
 /* ---------- 1단계 본문 ---------- */
@@ -1171,7 +1180,7 @@ function renderBoard(){
   document.getElementById('deckTitle').textContent='🃏 성경 인물 도감 · '+gotN+' / '+WordExtra.cards.length;
   document.getElementById('deck').innerHTML=WordExtra.cards.map(function(k){
     return got[k.id]
-      ? '<button class="pc" onclick="showCard(\''+k.id+'\')"><span class="pe">'+k.e+'</span><span class="pn">'+wEsc(k.n)+'</span></button>'
+      ? '<button class="pc" onclick="showCard(\''+k.id+'\')"><img src="'+cardPic(k)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=pe>'+k.e+'</span>\'"><span class="pn">'+wEsc(k.n)+'</span></button>'
       : '<button class="pc lock" onclick="wToast(\''+wEsc(WordExtra.cardHint(k))+'\')"><span class="pe">'+k.e+'</span><span class="pn">'+wEsc(WordExtra.cardHint(k))+'</span></button>';
   }).join('');
   document.getElementById('badges').innerHTML=badges.length?badges.map(function(b){return '<div>'+b+'</div>'}).join(''):
