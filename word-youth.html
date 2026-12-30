@@ -80,6 +80,16 @@ details[open] summary::before{content:'▾'}
 .kv small{display:block;font-size:12.5px;font-weight:900;letter-spacing:.12em;color:#7a4d12}
 .kv .v{position:relative;margin-top:10px;font-family:'Gowun Batang',serif;font-size:22px;line-height:1.6;font-weight:700}
 .kv .vr{margin-top:6px;font-size:13.5px;color:#5a5468}
+/* 한글 | 한글+English */
+.seg{position:relative;z-index:1;display:flex;margin-top:12px;padding:3px;gap:3px;border-radius:15px;border:1.5px solid #1c1a2e}
+.seg button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;color:#1c1a2e;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#1c1a2e;color:#f4ead2}
+.kv .en{margin-top:14px;padding-top:12px;border-top:1px solid rgba(28,26,46,.15);word-break:normal}
+.kv .en .ev{font-size:17px;line-height:1.65;max-height:55vh;overflow-y:auto}
+.kv .en .ev b{font-size:11.5px;vertical-align:super;margin-right:3px;color:#7a4d12}
+.kv .en .er{margin-top:4px;font-size:13.5px;color:#5a5468}
+.kv .en .enote{margin-top:8px;font-size:12px;line-height:1.5;color:#5a5468}
+.seg[hidden],.kv .en[hidden],.kv .en .enote[hidden]{display:none}
 .kv .one{margin-top:14px;padding-top:12px;border-top:1px solid rgba(28,26,46,.15);font-size:15px;font-weight:700;line-height:1.6}
 .kv .acts{display:flex;gap:8px;margin-top:16px}
 .kv .acts button{flex:1;min-height:48px;border-radius:14px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;border:1.5px solid #1c1a2e;background:transparent;color:#1c1a2e}
@@ -98,13 +108,34 @@ textarea{width:100%;min-height:96px;margin-top:6px;border:1px solid var(--line);
 .read{width:100%;margin-top:16px;border:0;border-radius:18px;min-height:58px;font:inherit;font-weight:900;font-size:16px;cursor:pointer;background:var(--ink);color:var(--bg)}
 .read.done{background:var(--soft);color:var(--acc-tx)}
 #videoSlot{margin-top:4px}
-.qb{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px 18px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#ff4fa0,#ff8a3d);box-shadow:0 8px 24px rgba(255,79,160,.25)}
+.qb{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px 18px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#c81e6e,#b34a08);box-shadow:0 8px 24px rgba(255,79,160,.25)}
 .qb .i{flex:none;font-size:34px}
 .qb b{display:block;font-size:17px}
 .qb small{display:block;font-size:13px;opacity:.92;line-height:1.45}
 .qb .go{margin-left:auto;flex:none;font-size:22px;font-weight:900}
 .foot{text-align:center;font-size:13px;color:var(--ink3);margin-top:18px;line-height:2}
 .foot a{color:var(--ink2);font-weight:700}
+/* 질문 셋 — 마음 · 생각 · 삶 */
+.qk{display:inline-block;font-size:11.5px;font-weight:700;color:var(--acc-tx);background:var(--soft);border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.qk[hidden],#more[hidden]{display:none}
+#more .qm{margin-top:12px}
+/* 말씀 게임 */
+.game{border-top:1px solid var(--line);padding:6px 0}
+.game summary{min-height:48px;color:var(--ink)}
+.game summary em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:500;color:var(--ink3)}
+.game .gb{padding:4px 0 10px}
+.game .gn{font-size:13.5px;color:var(--ink3);line-height:1.6}
+.game .gt{font-family:'Gowun Batang',serif;font-size:1.08em;line-height:2;color:var(--ink);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button,.gbtn{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:8px 14px;cursor:pointer}
+.chips button:disabled{opacity:.3}
+.chips button.no{border-color:#e0605a;color:#e0605a}
+.chips button.ok{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.gbtn{width:100%;margin-top:12px;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.gbtn.sub{background:transparent;color:var(--ink);border-color:var(--line)}
+.slot{display:inline-block;min-width:3.4em;border-bottom:2px solid var(--acc);text-align:center;margin:0 2px;line-height:1.5}
+.clue{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:8px;color:var(--ink2);font-size:15px}
+.sp-h{display:flex;justify-content:space-between;font-weight:900;color:var(--acc-tx);margin-top:6px}
 </style>
 </head>
 <body>
@@ -134,7 +165,7 @@ textarea{width:100%;min-height:96px;margin-top:6px;border:1px solid var(--line);
     </div>
   </div>
 
-  <div class="player" id="player">
+  <div data-read class="player" id="player">
     <button type="button" class="pl-btn" id="listenBtn" onclick="listen()" aria-label="말씀 듣기 시작">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
     </button>
@@ -150,8 +181,13 @@ textarea{width:100%;min-height:96px;margin-top:6px;border:1px solid var(--line);
 
   <div class="kv" id="kvBox">
     <small>오늘의 한 구절</small>
+    <div class="seg" id="enSeg" role="group" aria-label="구절 언어" hidden>
+      <button type="button" data-en="0" aria-pressed="true" onclick="setEn('0')">한글</button>
+      <button type="button" data-en="1" aria-pressed="false" onclick="setEn('1')">English (WEB)</button>
+    </div>
     <div class="v" id="kvV"></div>
     <div class="vr" id="kvR"></div>
+    <div class="en" id="enBox" lang="en" hidden><div class="ev" id="enV"></div><div class="er" id="enR"></div><div class="enote" id="enNote" hidden></div></div>
     <div class="one" id="oneBox"><span id="one"></span></div>
     <div class="acts">
       <button type="button" class="f" onclick="saveImage()">이미지로 저장</button>
@@ -167,7 +203,9 @@ textarea{width:100%;min-height:96px;margin-top:6px;border:1px solid var(--line);
 
   <div class="sec">
     <h3>오늘의 질문</h3>
+    <span class="qk" id="qk" hidden>마음</span>
     <div class="q" id="yq"></div>
+    <div id="more" hidden></div>
     <label class="f" for="note">내 생각 (이 기기에만 저장돼요)</label>
     <textarea id="note" placeholder="떠오르는 생각을 한 줄로 적어 보세요" oninput="saveNote()"></textarea>
     <div class="row">
@@ -181,13 +219,21 @@ textarea{width:100%;min-height:96px;margin-top:6px;border:1px solid var(--line);
     <div class="streak" id="chalStreak"></div>
   </div>
 
+  <div class="sec" id="games">
+    <h3>말씀 게임</h3>
+    <details class="game" id="g-puzzle"><summary>🧩 구절 맞추기<em></em></summary><div class="gb"></div></details>
+    <details class="game" id="g-sprint"><summary>⏱️ 60초 빈칸 달리기<em></em></summary><div class="gb"></div></details>
+    <details class="game" id="g-who"><summary>🕵️ 누구일까요?<em></em></summary><div class="gb"></div></details>
+    <details class="game" id="g-memory"><summary>🧠 이번 주 암송 도전<em></em></summary><div class="gb"></div></details>
+  </div>
+
   <button class="read" id="readBtn" onclick="markRead()">✓ 오늘 말씀 읽었어요</button>
 
   <a class="qb" href="quiz.html?solo=1"><span class="i">⚡</span><span><b>동산 퀴즈 배틀</b><small>오늘의 도전 12문제 — 친구와 점수 겨루기 · 모임에서는 휴대폰으로 함께</small></span><span class="go">›</span></a>
 
   <div class="foot">
     <span id="bookWrap"><a id="bookLink" href="word-book.html">📖 묵상집으로 보기</a> · </span><a href="word-adult.html">어른용 화면</a> · <a href="songs.html">🎵 찬양 듣기</a><br>
-    읽고 듣는 것은 누구나 이름 없이 할 수 있어요. 친구에게 이 주소를 보내 주세요.<br>
+    말씀은 누구나 이름 없이 볼 수 있어요. 친구에게 이 주소를 보내 주세요.<br>
     <a href="index.html">동산감리교회</a>
   </div>
 </div>
@@ -196,6 +242,220 @@ textarea{width:100%;min-height:96px;margin-top:6px;border:1px solid var(--line);
 <script src="word-config.js"></script>
 <script src="word-core.js"></script>
 <script src="word-video.js"></script>
+<script src="word-extra.js"></script>
+<script src="word-youth-more.js"></script>
+<script src="word-youth-en.js"></script>
+<script>
+/* games:start — 말씀 게임과 질문 셋.
+   기록은 이 기기에만(dongsan_youth_game_*), 이름을 묻지 않고, 아무 데도 보내지 않는다.
+   같은 날에는 누가 열어도 같은 문제가 나온다. */
+var G_KEY='dongsan_youth_game_';
+var NT_BOOKS='마태복음 마가복음 누가복음 요한복음 사도행전 로마서 고린도전서 고린도후서 갈라디아서 에베소서 빌립보서 골로새서 데살로니가전서 데살로니가후서 디모데전서 디모데후서 디도서 빌레몬서 히브리서 야고보서 베드로전서 베드로후서 요한일서 요한이서 요한삼서 유다서 요한계시록'.split(' ');
+var sprintTimer=null;
+function gLoad(n){try{return JSON.parse(localStorage.getItem(G_KEY+n))||{}}catch(e){return {}}}
+function gSave(n,k,v){var o=gLoad(n);o[k]=v;try{localStorage.setItem(G_KEY+n,JSON.stringify(o))}catch(e){}}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function gBox(n){var b=document.querySelector('#g-'+n+' .gb');b.textContent='';return b}
+function gMark(n,text){document.querySelector('#g-'+n+' summary em').textContent=text}
+function gState(n,on,why){
+  var d=document.getElementById('g-'+n);d.dataset.state=on?'on':'off';
+  if(!on){gBox(n).appendChild(el('div','gn',why));gMark(n,'오늘은 쉬어요')}
+}
+/* 낱말 버튼을 차례대로 누르는 놀이 — answers 순서가 정답. 같은 글자의 버튼은 어느 것을 눌러도 된다. */
+function tapGame(box,answers,key,onPick,onDone){
+  var chips=el('div','chips'),at=0;
+  var order=WordExtra.shuffle(answers.map(function(_,i){return i}),key);
+  if(order.map(function(i){return answers[i]}).join(' ')===answers.join(' '))order.push(order.shift());
+  order.forEach(function(i){
+    var b=el('button','',answers[i]);b.type='button';
+    b.onclick=function(){
+      if(answers[i]!==answers[at]){b.classList.add('no');setTimeout(function(){b.classList.remove('no')},500);return}
+      b.disabled=true;onPick(at,answers[at]);at++;
+      if(at===answers.length)onDone();
+    };
+    chips.appendChild(b);
+  });
+  box.appendChild(chips);
+}
+
+/* (가) 구절 맞추기 — 핵심 절을 네 조각 이상으로. 짧으면 본문의 다음 절을 잇는다. */
+function puzzleData(d){
+  var key=keyVerse(d);
+  if(!key)return null;
+  var ref=d.kids.verseRef,words=key.split(/\s+/).filter(Boolean);
+  if(words.length<7){
+    var vs=WordBible.verses(d.passage,true),i=-1;
+    vs.forEach(function(v,k){if(i<0&&v.t===key)i=k});
+    if(i<0||!vs[i+1])return null;
+    words=words.concat(vs[i+1].t.split(/\s+/).filter(Boolean));
+    ref+=' · 다음 절까지';
+  }
+  var n=Math.min(10,Math.ceil(words.length/2));
+  if(n<4)return null;
+  var chunks=[];
+  for(var c=0;c<n;c++)chunks.push(words.slice(Math.round(c*words.length/n),Math.round((c+1)*words.length/n)).join(' '));
+  return {ref:ref,chunks:chunks};
+}
+function puzzleGame(d,date){
+  var p=puzzleData(d);
+  if(!p){gState('puzzle',false,'오늘은 맞출 구절이 없어요.');return}
+  gState('puzzle',true);
+  document.getElementById('g-puzzle').dataset.n=p.chunks.length;
+  var box=gBox('puzzle');
+  gMark('puzzle',gLoad('puzzle')[date]?'✓ 완성':p.chunks.length+'조각');
+  box.appendChild(el('div','gn',p.ref+' — 말씀 차례대로 조각을 눌러 보세요.'));
+  var line=el('div','gt');box.appendChild(line);
+  tapGame(box,p.chunks,'pz'+date,function(i,w){line.textContent+=(i?' ':'')+w},function(){
+    gSave('puzzle',date,1);gMark('puzzle','✓ 완성');box.appendChild(el('div','gn','🎉 말씀을 완성했어요!'));
+  });
+  var r=el('button','gbtn sub','처음부터');r.type='button';r.onclick=function(){puzzleGame(d,date)};box.appendChild(r);
+}
+
+/* (나) 60초 빈칸 달리기 — 오늘 본문의 절마다 한 문제 */
+function sprintRounds(d,date){
+  var out=[];
+  WordBible.verses(d.passage,true).forEach(function(v){
+    var q=WordExtra.blank({date:date+'#'+v.v,kids:{verseRef:WordBible.label(v)+'절'}},v.t);
+    if(q)out.push(q);
+  });
+  return WordExtra.shuffle(out,'sp'+date);
+}
+function sprintGame(d,date){
+  clearInterval(sprintTimer);
+  var rounds=sprintRounds(d,date);
+  if(rounds.length<3){gState('sprint',false,'오늘 본문은 짧아서 빈칸 문제를 낼 수 없어요.');return}
+  gState('sprint',true);
+  document.getElementById('g-sprint').dataset.n=rounds.length;
+  var box=gBox('sprint'),best=gLoad('sprint')[date];
+  gMark('sprint',best!=null?'최고 '+best+'점':rounds.length+'문제');
+  box.appendChild(el('div','gn','60초 동안 빠진 낱말을 맞춰요. '+d.passage+'에서 나와요.'));
+  var go=el('button','gbtn','시작');go.type='button';box.appendChild(go);
+  go.onclick=function(){
+    var end=Date.now()+60000,score=0,i=0;
+    box.textContent='';
+    var head=el('div','sp-h'),left=el('span'),sc=el('span'),play=el('div');
+    head.appendChild(left);head.appendChild(sc);box.appendChild(head);box.appendChild(play);
+    function tick(){
+      var s=Math.max(0,Math.ceil((end-Date.now())/1000));
+      left.textContent='⏱ '+s+'초';sc.textContent=score+'점';
+      if(s>0)return;
+      clearInterval(sprintTimer);
+      var b=Math.max(score,gLoad('sprint')[date]||0);gSave('sprint',date,b);
+      play.textContent='';play.appendChild(el('div','gt','끝! '+score+'점 · 최고 '+b+'점'));
+      var again=el('button','gbtn','다시 하기');again.type='button';again.onclick=function(){sprintGame(d,date)};play.appendChild(again);
+      gMark('sprint','최고 '+b+'점');
+    }
+    function next(){
+      if(Date.now()>=end)return;
+      var q=rounds[i++%rounds.length];
+      play.textContent='';
+      play.appendChild(el('div','gn',q.ref));
+      var t=el('div','gt'),slot=el('span','slot','?');
+      t.appendChild(document.createTextNode(q.before));t.appendChild(slot);t.appendChild(document.createTextNode(q.after));play.appendChild(t);
+      var chips=el('div','chips'),done=false;
+      q.c.forEach(function(w,k){
+        var b=el('button','',w);b.type='button';
+        b.onclick=function(){
+          if(done||Date.now()>=end)return;done=true;
+          if(k===q.a){score++;b.classList.add('ok')}else{b.classList.add('no');chips.children[q.a].classList.add('ok')}
+          slot.textContent=q.c[q.a];tick();setTimeout(function(){if(box.contains(play))next()},k===q.a?350:900);
+        };
+        chips.appendChild(b);
+      });
+      play.appendChild(chips);
+    }
+    sprintTimer=setInterval(tick,250);tick();next();
+  };
+}
+
+/* (다) 누구일까요 — 인물 카드에 적힌 것만으로 힌트 셋. 예수님 카드는 문제로 내지 않는다. */
+function whoData(d,date){
+  var pool=WordExtra.cards.filter(function(k){return k.id!=='jesus'});
+  var here=WordExtra.cardsIn(d.passage).filter(function(k){return k.id!=='jesus'});
+  var ans=WordExtra.shuffle(here.length?here:pool,'who'+date)[0],seen={},opts=[ans];
+  seen[ans.n]=1;
+  WordExtra.shuffle(pool,'whod'+date).forEach(function(k){
+    if(opts.length<4&&!seen[k.n]&&k.n.indexOf(ans.n)<0&&ans.n.indexOf(k.n)<0){seen[k.n]=1;opts.push(k)}
+  });
+  var testament=NT_BOOKS.indexOf(ans.at[0][0])>=0?'신약':'구약';
+  return {ans:ans,opts:WordExtra.shuffle(opts,'whoo'+date),
+          clues:[WordExtra.cardHint(ans).indexOf(ans.n)<0?testament+' 성경 · '+WordExtra.cardHint(ans):testament+' 성경에서 만나는 인물이에요',
+                 '그림 힌트 '+ans.e,ans.t.split(ans.n).join('○○')]};
+}
+function whoGame(d,date){
+  var w=whoData(d,date);
+  gState('who',true);
+  var box=gBox('who'),shown=0,solved=gLoad('who')[date];
+  gMark('who',solved?'✓ 힌트 '+solved+'개로':'힌트 3개');
+  var clues=el('div'),more=el('button','gbtn sub','힌트 더 보기'),chips=el('div','chips');
+  function clue(){clues.appendChild(el('div','clue',(shown+1)+'. '+w.clues[shown]));shown++;if(shown>=3)more.hidden=true}
+  more.type='button';more.onclick=clue;
+  w.opts.forEach(function(k){
+    var b=el('button','',k.n);b.type='button';
+    b.onclick=function(){
+      if(k.id!==w.ans.id){b.classList.add('no');b.disabled=true;if(shown<3)clue();return}
+      b.classList.add('ok');Array.prototype.forEach.call(chips.children,function(x){x.disabled=x!==b});
+      more.hidden=true;while(clues.children.length<3)clues.appendChild(el('div','clue',(clues.children.length+1)+'. '+w.clues[clues.children.length]));
+      if(!gLoad('who')[date])gSave('who',date,shown);
+      gMark('who','✓ 힌트 '+gLoad('who')[date]+'개로');
+      box.appendChild(el('div','gn','🎉 '+w.ans.n+' — '+w.ans.t));
+    };
+    chips.appendChild(b);
+  });
+  box.appendChild(clues);box.appendChild(more);box.appendChild(chips);clue();
+}
+
+/* (라) 이번 주 암송 도전 — 날이 갈수록 빈칸이 늘고, 이어서 해낸 주를 센다 */
+function memoryStreak(){
+  var done=gLoad('memory'),w=WordExtra.monday(WordData.today()),n=0;
+  if(!done[w])w=WordData.shift(w,-7);
+  while(done[w]){n++;w=WordData.shift(w,-7)}
+  return n;
+}
+function memoryGame(d,date){
+  var m=WordExtra.memory(date,WordStore.custom());
+  if(!m){gState('memory',false,'이번 주 암송 구절을 불러오지 못했어요.');return}
+  gState('memory',true);
+  var box=gBox('memory'),week=WordExtra.monday(date);
+  function mark(){var n=memoryStreak();gMark('memory',gLoad('memory')[week]?'✓ 이번 주'+(n>1?' · '+n+'주 연속':''):(n?n+'주 연속 중':'도전'))}
+  function win(){gSave('memory',week,1);mark();box.appendChild(el('div','gn','🎉 이번 주 암송 성공!'+(memoryStreak()>1?' '+memoryStreak()+'주 연속 🔥':'')))}
+  mark();
+  box.appendChild(el('div','gn',m.ref+' — 빈칸에 들어갈 낱말을 앞에서부터 눌러 보세요.'));
+  var line=el('div','gt'),slots=[],hidden=[];box.appendChild(line);
+  m.words.forEach(function(x){
+    var s=el('span',x.hide?'slot':'',x.hide?' ':x.w);
+    if(x.hide){slots.push(s);hidden.push(x.w)}
+    line.appendChild(s);line.appendChild(document.createTextNode(' '));
+  });
+  if(hidden.length)tapGame(box,hidden,'mm'+date,function(i,w){slots[i].textContent=w},win);
+  else{
+    box.appendChild(el('div','gn','첫날은 빈칸이 없어요. 소리 내어 세 번 읽고 눌러 주세요. 날마다 빈칸이 늘어나요.'));
+    var b=el('button','gbtn','세 번 읽었어요');b.type='button';b.onclick=function(){b.disabled=true;win()};box.appendChild(b);
+  }
+}
+function renderGames(d,date){
+  [['puzzle',puzzleGame],['sprint',sprintGame],['who',whoGame],['memory',memoryGame]].forEach(function(g){
+    if(!WordBible.ready&&g[0]!=='who'){gState(g[0],false,'성경 본문을 불러오지 못했어요. 인터넷이 될 때 다시 열어 주세요.');return}
+    try{g[1](d,date)}catch(e){try{gBox(g[0]).textContent='';gState(g[0],false,'지금은 이 놀이를 열 수 없어요.')}catch(_){}}
+  });
+}
+/* 오늘의 질문 아래 「생각 · 삶」. 시리즈 밖의 날은 어른 묵상 질문 하나와 누구에게나 맞는 물음 하나. */
+function renderMore(d,date){
+  var all=typeof WORD_YOUTH_MORE!=='undefined'?WORD_YOUTH_MORE:{},m=all[date];
+  if(!m&&!d.youth){
+    var q=d.adult&&d.adult.questions&&d.adult.questions[1];
+    if(q)m={think:q,live:'이번 주에 이 말씀대로 해 보고 싶은 한 가지는 무엇인가요?'};
+  }
+  var box=document.getElementById('more');box.textContent='';
+  [['think','생각'],['live','삶']].forEach(function(k){
+    if(!m||!m[k[0]])return;
+    var w=el('div','qm');w.appendChild(el('span','qk',k[1]));w.appendChild(el('div','q',m[k[0]]));box.appendChild(w);
+  });
+  box.hidden=!box.children.length;
+  document.getElementById('qk').hidden=box.hidden;
+}
+/* games:end */
+</script>
 <script>
 var VER='adult',viewDate=WordData.today(),me=WordUser.get();
 var KN='dongsan_youth_notes',KC='dongsan_youth_challenge';
@@ -229,7 +489,9 @@ function render(){
   document.getElementById('gos').innerHTML=d.gospel?'<b>복음으로 보면</b>'+wEsc(d.gospel):'';
   document.getElementById('oneBox').style.display=d.remember?'':'none';
   document.getElementById('one').textContent=d.remember||'';
-  var y=youth(d);
+  var y=youth(d),shownDate=viewDate;
+  renderMore(d,shownDate);
+  clearInterval(sprintTimer);
   document.getElementById('yq').textContent=y.q;
   document.getElementById('ya').textContent=y.a;
   document.getElementById('note').value=load(KN)[viewDate]||'';
@@ -245,6 +507,7 @@ function render(){
       var n=String(v.v),c=n.indexOf(':')>0?n.split(':')[0]:(key&&key.base),m=+(n.indexOf(':')>0?n.split(':')[1]:n);
       var k=key&&c===key.ch&&m>=key.from&&m<=key.to;
       return '<span class="yl'+(k?' key':'')+'" data-i="'+i+'"><b>'+WordBible.label(v)+'</b>'+wEsc(v.t)+'</span>'}).join(''):'성경에서 '+wEsc(d.passage)+'을 찾아 읽어 보세요.';
+    if(shownDate===viewDate)renderGames(d,shownDate);
   });
   refreshChal();refreshRead();
 }
@@ -262,7 +525,53 @@ function drawHero(d){
   document.getElementById('kvBox').style.display=(v||d.remember)?'':'none';
   document.getElementById('kvV').textContent=v?'“'+v+'”':'';
   document.getElementById('kvR').textContent=v?d.kids.verseRef:'';
+  renderEn(v);
 }
+/* en:start — 영어 본문(World English Bible). 한글 아래에 그날 본문 전체를 보인다.
+   책 파일(assets/web/<책>.json)은 English 를 켠 날에만 받고, 서비스 워커가 담아 두어 다시 열 때는 인터넷 없이도 보인다.
+   고른 값은 이 기기에만(dongsan_youth_en). */
+var EN_KEY='dongsan_youth_en',enOn='0',EN_FILES={},enTurn=0;
+try{if(localStorage.getItem(EN_KEY)==='1')enOn='1'}catch(e){}
+function setEn(v){enOn=v;try{localStorage.setItem(EN_KEY,v)}catch(e){}renderEn(document.getElementById('kvV').textContent)}
+function enFile(url){
+  if(!EN_FILES[url])EN_FILES[url]=fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .catch(function(e){delete EN_FILES[url];throw e});
+  return EN_FILES[url];
+}
+function renderEn(korean){
+  var data=typeof WORD_YOUTH_EN!=='undefined'?WORD_YOUTH_EN:null,meta=(data&&data.meta)||{};
+  var tr=meta.translations&&meta.translations[meta.translation];
+  var r=WordData.parseRef(day().passage),book=r&&data&&data.books&&data.books[r.book];
+  /* 저작권 안내문(meta.notice)이 비어 있으면 어떤 날도 영어를 보이지 않는다 */
+  var notice=String(meta.notice||'').trim();
+  var has=!!(notice&&korean&&book&&tr&&tr.enabled),show=has&&enOn==='1',turn=++enTurn;
+  var box=document.getElementById('enV'),ref=document.getElementById('enR'),note=document.getElementById('enNote');
+  document.getElementById('enSeg').hidden=!has;
+  Array.prototype.forEach.call(document.querySelectorAll('#enSeg button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.en===enOn))});
+  document.getElementById('enBox').hidden=!show;
+  box.textContent=show?'Loading…':'';ref.textContent='';note.textContent='';note.hidden=true;box.scrollTop=0;
+  if(!show)return;
+  var c1=+r.chapter,c2=+(r.toChapter||r.chapter);
+  enFile(tr.path+book[0]+'.json').then(function(j){
+    if(turn!==enTurn)return;
+    box.textContent='';
+    for(var c=c1;c<=c2;c++){
+      var ch=j.chapters[c]||{},last=c===c2?r.to:Math.max.apply(null,Object.keys(ch).map(Number));
+      for(var v=c===c1?r.from:1;v<=last;v++){
+        if(!ch[v])continue;
+        var sp=document.createElement('span'),n=document.createElement('b');
+        n.textContent=c1===c2?v:c+':'+v;sp.appendChild(n);sp.appendChild(document.createTextNode(ch[v]+' '));
+        box.appendChild(sp);
+      }
+    }
+    ref.textContent=book[1]+' '+c1+':'+r.from+(c2!==c1?'-'+c2+':'+r.to:(r.to!==r.from?'-'+r.to:''))+' · '+meta.version;
+    note.textContent=notice;note.hidden=false;
+  },function(){
+    if(turn!==enTurn)return;
+    box.textContent='영어 본문을 받지 못했어요. 인터넷에 연결한 뒤 English 를 다시 눌러 주세요.';
+  });
+}
+/* en:end */
 /* 듣고 따라 읽기 — 한 절씩 읽으며 지금 절을 밝히고, 이어서 묵상과 오늘의 한 줄을 읽는다 */
 var RATES=[1,1.2,.85],rateI=0;
 try{rateI=Math.max(0,RATES.indexOf(+localStorage.getItem('dongsan_youth_rate')))}catch(e){}
@@ -386,4 +695,5 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
 </script>
+<script src="look-pictures.js"></script>
 </body></html>

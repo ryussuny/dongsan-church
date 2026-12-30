@@ -439,7 +439,7 @@ html{touch-action:manipulation}
   <div class="card vcard">
     <div class="st">오늘의 본문 <span class="right" id="verSrc"></span></div>
     <div class="vtools" role="toolbar" aria-label="본문 읽기 도구">
-      <button class="listen" id="listenBtn" onclick="listen()" hidden>🔊 듣기</button>
+      <button data-read class="listen" id="listenBtn" onclick="listen()" hidden>🔊 듣기</button>
       <button id="modeBtn" onclick="toggleReadMode()" aria-pressed="false">¶ 이어 읽기</button>
       <span class="sp"></span>
       <button onclick="setFont(-1)" aria-label="글자 작게">가－</button><button onclick="setFont(1)" aria-label="글자 크게">가＋</button>
@@ -1289,4 +1289,5 @@ if ('serviceWorker' in navigator) {
 
 <!-- 방문자 수 (WORD_API 를 넣기 전까지는 저절로 숨는다) -->
 <script src="visitors.js"></script>
+<script src="look-pictures.js"></script>
 </body></html>

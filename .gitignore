@@ -12,3 +12,7 @@
 /designs/
 /scripts/grow-shots/
 *.zip
+
+# 개인 열람용 성경 자료는 절대 올리지 않는다
+_private/
+*.bdf

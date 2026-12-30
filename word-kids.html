@@ -33,7 +33,7 @@ header .ht{min-width:0}
 @media (max-width:350px){header{gap:7px;padding:12px}header .who{padding:6px 10px;font-size:12px}}
 header h1{font-size:18px;font-weight:700;white-space:nowrap}
 header .sub{font-size:11px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header .who{margin-left:auto;flex:none;white-space:nowrap;max-width:8.5em;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.25);padding:7px 13px;border-radius:999px;font-size:13px;cursor:pointer}
+header .who{margin-left:auto;flex:none;white-space:nowrap;max-width:8.5em;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.4);padding:7px 13px;border-radius:999px;font-size:13px;cursor:pointer}
 /* 오늘 몇 명이 함께 읽었나 — 주소를 넣기 전에는 자리도 차지하지 않는다 */
 .visitors{display:flex;align-items:center;flex-wrap:wrap;gap:6px;
   padding:10px 16px 0;font-size:12.5px;color:var(--tx3)}
@@ -336,7 +336,7 @@ html{touch-action:manipulation}
 <div class="pg on" id="pg-today">
   <div data-install-slot style="margin-top:-4px"></div>
   <div class="today-hero" id="hero"></div>
-  <div class="player" id="player">
+  <div data-read class="player" id="player">
     <button type="button" class="pl-btn" id="plBtn" onclick="playerGo()" aria-label="말씀 따라 읽기 시작">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
     </button>
@@ -371,11 +371,11 @@ html{touch-action:manipulation}
     <div class="step">1단계 · 말씀 읽기</div>
     <div class="keyverse" id="keyVerse"></div>
     <div class="row">
-      <button class="big b-soft" id="readBtn" onclick="readAloud()">🔊 읽어 주기</button>
+      <button data-read class="big b-soft" id="readBtn" onclick="readAloud()">🔊 읽어 주기</button>
       <button class="big b-soft" id="fullBtn" onclick="toggleFull()" aria-expanded="false">📖 전체 보기</button>
     </div>
     <div class="full" id="fullWrap">
-      <div class="full-bar"><span class="ft" id="fullRef"></span><button id="fullRead" onclick="readFull()">🔊 따라 읽기</button></div>
+      <div class="full-bar"><span class="ft" id="fullRef"></span><button data-read id="fullRead" onclick="readFull()">🔊 따라 읽기</button></div>
       <div id="fullText">말씀을 가져오는 중이에요…</div>
     </div>
   </div>
@@ -420,7 +420,7 @@ html{touch-action:manipulation}
     <div class="mem" id="memoText"></div>
     <div class="memref" id="memoRef"></div>
     <div class="row">
-      <button class="big b-soft" onclick="hearMemo()">🔊 들어 보기</button>
+      <button data-read class="big b-soft" onclick="hearMemo()">🔊 들어 보기</button>
       <button class="big b-soft" id="memoBtn" onclick="doneMemo()">🎖 다 외웠어요!</button>
     </div>
   </div>
@@ -503,7 +503,7 @@ html{touch-action:manipulation}
     <div style="font-size:15px;color:var(--tx2);line-height:1.95">
       · 하루 5분이면 충분합니다. 읽기 → 퀴즈 → 미션 → 도장 순서로 진행해 주세요.<br>
       · 아이가 도장을 찍으면 교회 <b>말씀 나눔</b>에 함께 표시됩니다.<br>
-      · “읽어 주기”를 누르면 말씀을 소리로 들려줍니다.<br>
+      <span data-read>· “읽어 주기”를 누르면 말씀을 소리로 들려줍니다.<br></span>
       · 미션은 가정에서 함께 해 주실 때 가장 큰 열매를 맺습니다.
     </div>
     <a class="big b-sun" id="kidsBookBtn" href="word-book.html?v=kids" style="margin-top:12px;text-decoration:none">📖 어린이 묵상집 (책으로 보기 · 인쇄)</a>
@@ -1233,4 +1233,5 @@ if ('serviceWorker' in navigator) {
 
 <!-- 방문자 수 (WORD_API 를 넣기 전까지는 저절로 숨는다) -->
 <script src="visitors.js"></script>
+<script src="look-pictures.js"></script>
 </body></html>

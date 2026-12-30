@@ -299,7 +299,7 @@ var WordExtra=(function(){
     return day.tq||('「'+day.title+'」 이야기에서 가장 마음에 남은 장면은 무엇인가요? 오늘 그 말씀대로 산 순간이 있었나요?');
   }
 
-  return {where:where,eras:ERAS,hook:hook,quiz:quiz,cards:CARDS,cardsIn:cardsIn,collected:collected,cardHint:cardHint,
+  return {blank:blank,where:where,eras:ERAS,hook:hook,quiz:quiz,cards:CARDS,cardsIn:cardsIn,collected:collected,cardHint:cardHint,
           monday:monday,memory:memory,memoryDone:memoryDone,markMemory:markMemory,
           isReviewDay:isReviewDay,week:week,table:table,shuffle:shuffle};
 })();

@@ -9,3 +9,9 @@
    붙여 넣을 주소는 https://script.google.com/macros/s/……/exec 모양이다.
    =========================================================== */
 var WORD_API = 'https://script.google.com/macros/s/AKfycbwQutl5NeKIGb7H4KHK8yqNTvF1ih8AEYA5-ny6Qo4tNOGKw4sEIDRdmi4qy45pcA1t/exec';
+
+/* 소리로 읽어 주기 단추 — false 면 감춘다. 다시 쓰려면 true 한 곳만 바꾼다.
+   화면에서 data-read 표시가 붙은 것이 모두 감춰진다. 코드와 소리 파일은 그대로 있다.
+   (어린이 이야기 연극 「🎭 이야기 들려주기」는 우리가 쓴 이야기라서 여기에 들지 않는다.) */
+var READ_ALOUD = false;
+if(!READ_ALOUD&&typeof document!=='undefined')document.head.insertAdjacentHTML('beforeend','<style>[data-read]{display:none!important}</style>');

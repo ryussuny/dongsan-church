@@ -9,10 +9,10 @@
    1)을 "인터넷 먼저"로 둔 이유: 저장해 둔 것을 먼저 보여 주면
    홈페이지를 고쳐도 성도들 화면이 옛날 그대로 머무는 일이 생긴다.
    =========================================================== */
-var VERSION = 'dongsan-v11';
+var VERSION = 'dongsan-v15';
 var SHELL = [
   'word.html', 'word-adult.html', 'word-kids.html', 'word-easy.html', 'word-youth.html', 'word-book.html',
-  'word-core.js', 'word-data.js', 'word-config.js', 'word-extra.js', 'install.html', 'install-btn.js',
+  'word-core.js', 'word-data.js', 'word-config.js', 'word-extra.js', 'word-youth-more.js', 'word-youth-en.js', 'look-pictures.js', 'install.html', 'install-btn.js',
   'design.html', 'design-system.js', 'design-templates.js',
   /* 동산 퀴즈 배틀 — 수련회장처럼 인터넷이 약한 곳에서도 */
   'quiz.html', 'quiz-app.js', 'quiz-data.js', 'quiz-live.js',
@@ -23,7 +23,7 @@ var SHELL = [
   'grow/ef.js', 'grow/speech-lab.js', 'grow/jarvis.js', 'grow/parent.js', 'grow/journey.js', 'grow/robots.js', 'grow/app.js', 'assets/grow/jarvis.jpg', 'assets/grow/jarvis-head.jpg', 'icons/grow-192.png', 'icons/grow-512.png'
 ];
 /* 한 번 받아 두고 계속 쓰는 것 (4.8MB 성경 파일 등) */
-var KEEP = /dongsan_bible\.js$|\/icons\/|\.png$|\.jpg$|\.webp$/;
+var KEEP = /dongsan_bible\.js$|\/assets\/web\/[0-9a-z]+\.json$|\/icons\/|\.png$|\.jpg$|\.webp$/;
 /* 노래는 손대지 않고 브라우저에 맡긴다.
    가로채면 곡을 틀 때마다 6MB를 통째로 다시 받고, 브라우저가
    끊어 받은 조각(206)은 캐시에 넣을 수도 없어 오류만 남는다. */
