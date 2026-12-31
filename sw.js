@@ -9,10 +9,10 @@
    1)을 "인터넷 먼저"로 둔 이유: 저장해 둔 것을 먼저 보여 주면
    홈페이지를 고쳐도 성도들 화면이 옛날 그대로 머무는 일이 생긴다.
    =========================================================== */
-var VERSION = 'dongsan-v18';
+var VERSION = 'dongsan-v19';
 var SHELL = [
   'word.html', 'word-adult.html', 'word-kids.html', 'word-easy.html', 'word-youth.html', 'word-book.html',
-  'word-core.js', 'word-data.js', 'word-config.js', 'word-extra.js', 'word-youth-more.js', 'word-youth-en.js', 'look-pictures.js', 'install.html', 'install-btn.js',
+  'word-core.js', 'word-data.js', 'word-config.js', 'word-extra.js', 'word-youth-more.js', 'word-youth-en.js', 'look-pictures.js', 'birthday.js', 'assets/logo/dongsan-logo.png', 'assets/logo/dongsan-logo-white.png', 'install.html', 'install-btn.js',
   'design.html', 'design-system.js', 'design-templates.js',
   /* 동산 퀴즈 배틀 — 수련회장처럼 인터넷이 약한 곳에서도 */
   'quiz.html', 'quiz-app.js', 'quiz-data.js', 'quiz-live.js',
