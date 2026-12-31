@@ -27,7 +27,10 @@ var KEEP = /dongsan_bible\.js$|\/assets\/web\/[0-9a-z]+\.json$|\/icons\/|\.png$|
 /* 노래는 손대지 않고 브라우저에 맡긴다.
    가로채면 곡을 틀 때마다 6MB를 통째로 다시 받고, 브라우저가
    끊어 받은 조각(206)은 캐시에 넣을 수도 없어 오류만 남는다. */
-var PASS = /\.(mp3|m4a|ogg|wav)$/i;
+var PASS = /\.(mp3|m4a|ogg|wav|mp4|m4v|mov|webm)$/i;
+/* 영상도 같다(70MB 넘는 것도 있다). 주소와 상관없이 조각 요청(Range)은
+   건드리지 않고, 5MB 를 넘는 응답은 받아서 보여 주되 담아 두지 않는다. */
+var MAX_KEEP = 5 * 1024 * 1024;   /* 성경 파일(약 4.8MB)은 담아 둔다 */
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
@@ -55,9 +58,12 @@ self.addEventListener('activate', function (e) {
    브라우저가 거절해 오류가 나므로 아예 건드리지 않는다. */
 function keep(req, res) {
   if (!res || res.status !== 200 || res.type === 'opaque') return;
+  if (Number(res.headers.get('content-length')) > MAX_KEEP) return;
   var copy = res.clone();
-  caches.open(VERSION).then(function (c) { return c.put(req, copy); })
-    .catch(function () {});
+  res.clone().blob().then(function (b) {                 /* 길이를 안 알려 주거나 압축해 보낸 경우 */
+    if (b.size > MAX_KEEP) return;
+    return caches.open(VERSION).then(function (c) { return c.put(req, copy); });
+  }).catch(function () {});
 }
 
 self.addEventListener('fetch', function (e) {
@@ -65,7 +71,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;            /* 남의 집 것은 손대지 않는다 */
-  if (PASS.test(url.pathname)) return;                    /* 노래도 손대지 않는다 */
+  if (PASS.test(url.pathname)) return;                    /* 노래·영상도 손대지 않는다 */
+  if (req.headers.has('range')) return;                   /* 조각 요청도 */
 
   if (KEEP.test(url.pathname)) {                          /* 무거운 것 — 저장해 둔 것 먼저 */
     e.respondWith(caches.match(req).then(function (hit) {
